@@ -1,0 +1,902 @@
+* {
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+}
+
+body {
+    font-family: Inter, sans-serif;
+    font-feature-settings: 'liga' 1, 'calt' 1;
+
+    margin: 0;
+    width: 100%;
+    min-height: 100vh;
+}
+
+.mainWrapper {
+    width: 100%;
+    min-height: 100vh;
+    padding: 15px 60px;
+
+    display: flex;
+    flex-direction: column;
+}
+
+.mainWrapper > main {
+    flex: 1;
+}
+/* HEADER */
+
+.nameMenu {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 50px;
+}
+
+.name {
+color: black;
+text-decoration: none;
+font-size: 2rem;
+}
+
+.titleLink {
+    color: black;
+    text-decoration: none;
+}
+
+/* Main navigation */
+
+.menuLinks {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 1.2rem;
+}
+
+.cpecialColor {
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.hasDropdown {
+    position: relative;
+}
+
+.submenu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: rgba(255, 255, 255, 0.96);
+    padding: 10px 18px;
+    width: max-content;
+    z-index: 10;
+    display: none;
+    margin: 0;
+    min-width: 180px;
+    list-style: none;
+    font-size: 1rem;
+}
+
+.submenu a:hover {
+    color: #bc0606;
+}
+
+.hasDropdown:hover .submenu {
+    display: block;
+}
+
+/* MAIN */
+
+
+.hero {
+    display: flex;
+    justify-content: space-between;
+    gap: 10%;
+}
+
+.titleName {
+    font-size: 3rem;
+    margin: 0 0 10px;
+}
+
+.heroText {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 50%;
+    font-size: 1.3rem;
+}
+
+.titleAboutName {
+    font-size: 1.4rem;
+    margin: 0 0 35px;
+}
+
+.introText {
+    font-size: 1.2rem;
+    line-height: 1.7;
+    max-width: 600px;
+}
+
+.heroImage {
+    width: 35%;
+}
+
+.artistPhoto {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* SERIES */
+
+.series {
+    margin-top: 60px;
+    margin-bottom: 40px;
+}
+
+.seriesTitle {
+    text-align: center;
+    font-size: 2rem;
+    padding-bottom: 20px;
+}
+
+.seriesGrid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 40px 35px;
+    max-width: 1150px;
+    margin: 0 auto;
+}
+
+.seriesCard img {
+    width: 100%;
+    height: auto;
+    display: block;
+    cursor: zoom-in;
+}
+
+.zoomImage {
+    cursor: zoom-in;
+}
+
+
+/* IMAGE ZOOM */
+
+.imageZoom {
+    position: fixed;
+    z-index: 9999;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    background: rgba(0, 0, 0, 0);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 40px;
+
+    opacity: 0;
+    visibility: hidden;
+    transition:
+        opacity 0.35s ease,
+        background 0.35s ease,
+        visibility 0.35s ease;
+}
+
+.imageZoom.active {
+    opacity: 1;
+    visibility: visible;
+    background: rgba(0, 0, 0, 0.85);
+}
+
+.imageZoom img {
+    max-width: 90vw;
+    max-height: 90vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+
+    cursor: zoom-out;
+
+    transform: scale(0.92);
+    opacity: 0;
+
+    transition:
+        transform 0.4s ease,
+        opacity 0.35s ease;
+}
+
+.imageZoom.active img {
+    transform: scale(1);
+    opacity: 1;
+}
+
+
+/* CLOSE BUTTON */
+
+.imageZoomClose {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+
+    color: white;
+    font-size: 40px;
+    font-weight: 300;
+    line-height: 1;
+
+    cursor: pointer;
+
+    opacity: 0;
+
+    transition:
+        opacity 0.35s ease,
+        transform 0.2s ease;
+}
+
+.imageZoom.active .imageZoomClose {
+    opacity: 1;
+}
+
+.imageZoomClose:hover {
+    transform: scale(1.1);
+}
+
+/* 1 */
+.seriesCard:nth-child(1) {
+    grid-column: 1 / 6;
+}
+
+/* 2 */
+.seriesCard:nth-child(2) {
+    grid-column: 7 / 12;
+    margin-top: 20px;
+}
+
+/* 3 */
+.seriesCard:nth-child(3) {
+    grid-column: 2 / 7;
+    margin-top: -10px;
+}
+
+/* 4 */
+.seriesCard:nth-child(4) {
+    grid-column: 8 / 13;
+    margin-top: 15px;
+}
+
+/* 5 */
+.seriesCard:nth-child(5) {
+    grid-column: 3 / 8;
+    margin-top: -10px;
+}
+
+
+.seriesCard a {
+    color: black;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.seriesCard a:hover {
+    color: #bc0606;
+}
+
+.seriesGrid img {
+    transition: transform 0.3s ease;
+}
+
+.seriesGrid img:hover {
+    transform: scale(1.03);
+}
+
+/* SOCART */
+
+.nameSocart {
+    text-align: center;
+}
+
+.aboutSocart {
+    padding: 0 25px 0 25px;
+    margin: 0 auto;
+    line-height: 1.7;
+    font-size: 18px;
+    margin-top: 30px;
+    margin-bottom: 70px;
+}
+
+.aboutSocart p {
+    margin: 0;
+}
+
+.seriesSection {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: 30px;
+    row-gap: 30px;
+    align-items: start;
+}
+
+/* 1 */
+.seriesSection .artwork:nth-child(1) {
+    grid-column: 2 / 7;
+}
+
+/* 2 */
+.seriesSection .artwork:nth-child(2) {
+    grid-column: 8 / 13;
+    margin-top: 100px;
+}
+
+/* 3 */
+.seriesSection .artwork:nth-child(3) {
+    grid-column: 4 / 11;
+    margin-top: 30px;
+}
+
+/* 4 */
+.seriesSection .artwork:nth-child(4) {
+    grid-column: 2 / 7;
+    margin-top: 0;
+}
+
+/* 5 */
+.seriesSection .artwork:nth-child(5) {
+    grid-column: 8 / 13;
+    margin-top: 20px;
+}
+
+/* 6 */
+.seriesSection .artwork:nth-child(6) {
+    grid-column: 6 / 11;
+    margin-top: 20px;
+}
+
+/* 7 */
+.seriesSection .artwork:nth-child(7) {
+    grid-column: 2 / 7;
+    margin-top: 20px;
+}
+
+/* 8 */
+.seriesSection .artwork:nth-child(8) {
+    grid-column: 8 / 13;
+    margin-top: 70px;
+}
+
+/* 9 */
+.seriesSection .artwork:nth-child(9) {
+    grid-column: 3 / 8;
+    margin-top: 50px;
+}
+
+/* 10 */
+.seriesSection .artwork:nth-child(10) {
+    grid-column: 2 / 7;
+    margin-top: 20px;
+}
+
+/* 11 */
+.seriesSection .artwork:nth-child(11) {
+    grid-column: 8 / 13;
+    margin-top: 50px;
+}
+
+/* 12 */
+.seriesSection .artwork:nth-child(12) {
+    grid-column: 2 / 7;
+    margin-top: -20px;
+}
+
+/* 13 */
+.seriesSection .artwork:nth-child(13) {
+    grid-column: 8 / 13;
+    margin-top: 10px;
+}
+
+.seriesSection .artwork img {
+    transition: transform 0.3s ease;
+}
+
+.seriesSection .artwork img:hover {
+    transform: scale(1.03);
+}
+
+.artwork {
+    display: flex;
+    flex-direction: column;
+}
+
+.artwork img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.artwork h3 {
+    margin: 18px 0 6px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.artwork p {
+    margin: 0;
+    font-size: 16px;
+}
+
+.artwork .price {
+    margin-top: 10px;
+}
+
+.artwork .status {
+    margin-top: 4px;
+    font-weight: 600;
+}
+
+
+/* PUBLICATIONS */
+
+.publicationItem {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 50px;
+}
+
+.publicationBlock {
+    display: flex;
+    align-items: flex-start;
+    gap: 50px;
+    width: 100%;
+    margin-bottom: 90px;
+}
+
+.publicationText {
+    flex: 1;
+}
+
+.publicationImage {
+    flex: 0 0 260px;
+}
+
+.publicationImage img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.publicationLink {
+    display: inline-block;
+    margin-top: 10px;
+    color: #000;
+    text-decoration: none;
+    border-bottom: 1px solid #000;
+    padding-bottom: 2px;
+    font-size: 14px;
+}
+
+.publicationLink:hover {
+    color: #bc0606;
+}
+
+.publication-images {
+    margin-top: 0;
+    margin-bottom: 25px;
+}
+
+.publicationImageDouble img {
+    width: 260px;
+    height: auto;
+    display: block;
+}
+
+.publication-link {
+    margin-top: 20px;
+}
+
+.publication-link a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+
+
+/* CONTACT PAGE */
+
+.contactContent {
+    max-width: 650px;
+    margin: 70px auto 0;
+}
+
+.contactContent p {
+    font-size: 18px;
+    line-height: 1.7;
+    margin: 0 0 30px;
+}
+
+.contactInfo {
+    margin-top: 45px;
+}
+
+.contactInfo p {
+    margin-bottom: 18px;
+}
+
+.contactInfo a {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px solid currentColor;
+    text-underline-offset: 5px;
+}
+
+.contactInfo a:hover {
+    opacity: 0.6;
+}
+
+
+
+/* FOOTER */
+
+.mainFooterWrapper {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 70px;
+}
+
+.socialMedia {
+    display: flex;
+    align-items: center;
+}
+
+.socialList {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* =========================
+   TABLET
+   ========================= */
+
+@media (max-width: 900px) {
+
+    .mainWrapper {
+        padding: 15px 30px;
+    }
+
+    /* HEADER */
+
+    .nameMenu {
+        margin-bottom: 40px;
+    }
+
+    .name {
+        font-size: 1.8rem;
+    }
+
+    .menuLinks {
+        gap: 20px;
+        font-size: 1.05rem;
+    }
+
+    .cpecialColor {
+        font-size: 1.05rem;
+    }
+
+    /* HOME */
+
+    .hero {
+        gap: 7%;
+    }
+
+    .titleName {
+        font-size: 2.5rem;
+    }
+
+    .heroText {
+        font-size: 1.15rem;
+    }
+
+    .introText {
+        font-size: 1.1rem;
+    }
+
+    .heroImage {
+        width: 40%;
+    }
+
+    .seriesGrid {
+        gap: 30px 25px;
+    }
+
+    /* SERIES PAGES */
+
+    .seriesSection {
+        column-gap: 20px;
+    }
+
+    .aboutSocart {
+        padding: 0 10px;
+        font-size: 17px;
+    }
+
+    /* PUBLICATIONS */
+
+    .publicationBlock {
+        gap: 30px;
+    }
+
+    .publicationImage {
+        flex: 0 0 220px;
+    }
+
+    .publicationImageDouble img {
+        width: 220px;
+    }
+
+    /* CONTACT */
+
+    .contactContent {
+        max-width: 600px;
+    }
+
+    /* FOOTER */
+
+    .socialList {
+        gap: 30px;
+    }
+}
+
+
+/* =========================
+   MOBILE
+   ========================= */
+
+@media (max-width: 600px) {
+
+    .mainWrapper {
+        padding: 15px 20px;
+    }
+
+
+    /* HEADER */
+
+    .nameMenu {
+        flex-direction: column;
+        align-items: flex-start;
+        margin-bottom: 35px;
+        gap: 25px;
+    }
+
+    .name {
+        font-size: 1.7rem;
+    }
+
+    .menuLinks {
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 12px 20px;
+        font-size: 1rem;
+    }
+
+    .cpecialColor {
+        font-size: 1rem;
+    }
+
+    /*
+     * Dropdown on mobile.
+     * The menu remains available, but is no longer
+     * dependent on mouse hover.
+     */
+    .submenu {
+        min-width: 160px;
+        padding: 8px 14px;
+    }
+
+
+    /* HOME */
+
+    .hero {
+        flex-direction: column;
+        gap: 35px;
+    }
+
+    .heroText {
+        width: 100%;
+        font-size: 1.1rem;
+    }
+
+    .titleName {
+        font-size: 2.2rem;
+    }
+
+    .titleAboutName {
+        font-size: 1.25rem;
+        margin-bottom: 25px;
+    }
+
+    .introText {
+        font-size: 1.05rem;
+        line-height: 1.65;
+    }
+
+    .heroImage {
+        width: 100%;
+        max-width: 500px;
+        margin: 0 auto;
+    }
+
+
+    /* SERIES */
+
+    .series {
+        margin-top: 45px;
+        margin-bottom: 30px;
+    }
+
+    .seriesTitle {
+        font-size: 1.7rem;
+    }
+
+    /*
+     * The desktop homepage uses a 12-column
+     * asymmetric layout.
+     * On a phone it becomes one column.
+     */
+    .seriesGrid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 45px;
+        width: 100%;
+    }
+
+    .seriesCard:nth-child(1),
+    .seriesCard:nth-child(2),
+    .seriesCard:nth-child(3),
+    .seriesCard:nth-child(4),
+    .seriesCard:nth-child(5) {
+        grid-column: 1;
+        margin-top: 0;
+    }
+
+
+    /* SERIES PAGES */
+
+    .nameSocart {
+        font-size: 1.8rem;
+    }
+
+    .aboutSocart {
+        padding: 0;
+        margin-top: 25px;
+        margin-bottom: 50px;
+        font-size: 16px;
+        line-height: 1.65;
+    }
+
+    /*
+     * The artwork pages also use a 12-column
+     * asymmetric desktop composition.
+     * On mobile everything becomes one column.
+     */
+    .seriesSection {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+
+    .seriesSection .artwork:nth-child(1),
+    .seriesSection .artwork:nth-child(2),
+    .seriesSection .artwork:nth-child(3),
+    .seriesSection .artwork:nth-child(4),
+    .seriesSection .artwork:nth-child(5),
+    .seriesSection .artwork:nth-child(6),
+    .seriesSection .artwork:nth-child(7),
+    .seriesSection .artwork:nth-child(8),
+    .seriesSection .artwork:nth-child(9),
+    .seriesSection .artwork:nth-child(10),
+    .seriesSection .artwork:nth-child(11),
+    .seriesSection .artwork:nth-child(12),
+    .seriesSection .artwork:nth-child(13) {
+        grid-column: 1;
+        margin-top: 0;
+    }
+
+    .artwork h3 {
+        margin-top: 14px;
+        font-size: 17px;
+    }
+
+    .artwork p {
+        font-size: 15px;
+    }
+
+
+    /* IMAGE ZOOM */
+
+    .imageZoom {
+        padding: 20px;
+    }
+
+    .imageZoom img {
+        max-width: 94vw;
+        max-height: 85vh;
+    }
+
+    .imageZoomClose {
+        top: 15px;
+        right: 20px;
+        font-size: 36px;
+    }
+
+
+    /* PUBLICATIONS */
+
+    .publicationBlock {
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+        margin-bottom: 65px;
+    }
+
+    .publicationText {
+        width: 100%;
+    }
+
+    .publicationImage {
+        flex: none;
+        width: 100%;
+        max-width: 260px;
+    }
+
+    .publicationImageDouble img {
+        width: 100%;
+        max-width: 260px;
+    }
+
+
+    /* CONTACT */
+
+    .contactContent {
+        width: 100%;
+        margin-top: 45px;
+    }
+
+    .contactContent p {
+        font-size: 16px;
+        line-height: 1.65;
+        margin-bottom: 25px;
+    }
+
+    .contactInfo {
+        margin-top: 35px;
+    }
+
+
+    /* FOOTER */
+
+    .mainFooterWrapper {
+        flex-direction: column;
+        gap: 25px;
+        margin-top: 60px;
+    }
+
+    .socialList {
+        gap: 25px;
+        flex-wrap: wrap;
+    }
+}
