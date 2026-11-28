@@ -4,6 +4,178 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <title>Contact | Elena Tananaeva</title>
+    <meta name="description" content="Contact contemporary artist Elena Tananaeva for artwork inquiries, exhibitions, collaborations, and publications.">
+
+    <link rel="canonical" href="https://tanaprog.github.io/tananaevaart-new/contact.html">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="theme-color" content="#ffffff">
+
+    <link rel="icon" href="img/favicon/favicon.png" type="image/png">
+
+    <link rel="preconnect" href="https://rsms.me/">
+    <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="nav.js" defer></script>
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Elena Tananaeva">
+    <meta property="og:title" content="Contact | Elena Tananaeva">
+    <meta property="og:description" content="For artwork inquiries, exhibitions, collaborations, and publications, get in touch with contemporary artist Elena Tananaeva.">
+    <meta property="og:url" content="https://tanaprog.github.io/tananaevaart-new/contact.html">
+    <!-- TODO: add og:image (any representative work, absolute URL) -->
+
+    <!-- X / Twitter -->
+    <meta name="twitter:card" content="summary">
+
+    <!-- Structured data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ContactPage",
+      "name": "Contact | Elena Tananaeva",
+      "url": "https://tanaprog.github.io/tananaevaart-new/contact.html",
+      "mainEntity": {
+        "@type": "Person",
+        "name": "Elena Tananaeva",
+        "jobTitle": "Contemporary artist",
+        "email": "mailto:tananaeva.artist@gmail.com",
+        "sameAs": [
+          "https://instagram.com/artist_tananaeva",
+          "https://www.facebook.com/elena.tananaeva",
+          "https://youtube.com/@tananaevaart"
+        ]
+      }
+    }
+    </script>
+</head>
+<body>
+    <div class="mainWrapper">
+        <header class="nameMenu">
+
+            <div class="headerName">
+                <a href="/tananaevaart-new/" class="name">Elena Tananaeva</a>
+            </div>
+
+            <div class="headerNavigation">
+                <nav class="navMenu" aria-label="Main navigation">
+                    <ul class="menuLinks">
+                        <li class="linkMenu hasDropdown">
+                            <button type="button" class="titleLink dropdownToggle" aria-expanded="false" aria-controls="seriesMenu">Series</button>
+                            <ul class="submenu" id="seriesMenu">
+                                <li><a href="socart.html" class="titleLink submenuLink">SocArt</a></li>
+                                <li><a href="redshadows.html" class="titleLink submenuLink">Red Shadows</a></li>
+                                <li><a href="ripenessgeometry.html" class="titleLink submenuLink">Ripeness Geometry</a></li>
+                                <li><a href="humanandanimal.html" class="titleLink submenuLink">Human &amp; Animal</a></li>
+                                <li><a href="womenportraits.html" class="titleLink submenuLink">Women Portraits</a></li>
+                            </ul>
+                        </li>
+                        <li class="linkMenu"><a href="about.html" class="titleLink">About</a></li>
+                        <li class="linkMenu"><a href="exhibition.html" class="titleLink">Exhibitions</a></li>
+                        <li class="linkMenu"><a href="publications.html" class="titleLink">Publications</a></li>
+                        <li class="linkMenu"><a href="contact.html" class="titleLink" aria-current="page">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+
+        </header>
+
+        <main>
+
+            <div class="seriesIntro">
+                <h1 class="nameSocart nameExhibition">Contact</h1>
+
+                <div class="contactContent">
+
+                    <!-- Shown only when the page is opened from an artwork: contact.html?work=Title -->
+                    <p class="inquiryNote" id="inquiryNote" hidden>
+                        Inquiry about: <strong id="inquiryWork"></strong>
+                    </p>
+
+                    <p>
+                        For artwork inquiries, exhibitions, collaborations, and publications,
+                        please get in touch.
+                    </p>
+
+                    <p>
+                        Email<br>
+                        <a href="mailto:tananaeva.artist@gmail.com" id="emailLink">tananaeva.artist@gmail.com</a>
+                    </p>
+
+                    <p>
+                        Instagram<br>
+                        <a href="https://instagram.com/artist_tananaeva" target="_blank" rel="noopener noreferrer">@artist_tananaeva</a>
+                    </p>
+
+                </div>
+            </div>
+
+        </main>
+
+        <footer>
+            <div class="mainFooterWrapper">
+                <div class="copyName"><p>&copy; 2026 Elena Tananaeva</p></div>
+                <div class="socialMedia">
+                    <ul class="socialList">
+                        <li>
+                            <a href="https://instagram.com/artist_tananaeva" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                                <img src="img/icons/instagram.svg" alt="" width="24" height="24">
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.facebook.com/elena.tananaeva" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                                <img src="img/icons/facebook.svg" alt="" width="24" height="24">
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://youtube.com/@tananaevaart" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+                                <img src="img/icons/youtube.svg" alt="" width="24" height="24">
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // "Inquire about this work" links open this page as contact.html?work=Title.
+        // Show the title and prefill the subject and text of the email.
+        (function () {
+            var work = new URLSearchParams(window.location.search).get('work');
+            if (!work) return;
+            work = work.trim().slice(0, 120);
+            if (!work) return;
+
+            var note = document.getElementById('inquiryNote');
+            var title = document.getElementById('inquiryWork');
+            var email = document.getElementById('emailLink');
+            if (!note || !title || !email) return;
+
+            title.textContent = work;           // textContent: no HTML injection
+            note.hidden = false;
+
+            var subject = 'Inquiry: ' + work;
+            var body = 'Hello Elena,\n\nI am interested in the work \u201C' + work +
+                       '\u201D. Could you please tell me about availability, shipping, and payment?\n\nThank you,';
+            email.href = 'mailto:tananaeva.artist@gmail.com' +
+                         '?subject=' + encodeURIComponent(subject) +
+                         '&body=' + encodeURIComponent(body);
+        })();
+    </script>
+
+</body>
+</html>
+
+
+<!--
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <meta name="description" content="Contact contemporary artist Elena Tananaeva for inquiries, exhibitions, collaborations, and professional opportunities.">
 
     <link rel="canonical" href="https://tanaprog.github.io/tananaevaart-new/contact.html">
@@ -126,3 +298,5 @@
     
 </body>
 </html>
+
+-->

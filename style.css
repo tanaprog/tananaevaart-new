@@ -1,3 +1,1026 @@
+/* ==========================================================
+   Elena Tananaeva: style.css
+   Sections: Base · Header · Home · Series pages · Zoom ·
+             Publications · Contact · Footer · Responsive
+   ========================================================== */
+
+/* ---------- Base ---------- */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    font-feature-settings: 'liga' 1, 'calt' 1;
+    line-height: 1.5;
+    color: #000;
+    background: #fff;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+:focus-visible {
+    outline: 2px solid #bc0606;
+    outline-offset: 3px;
+}
+
+.mainWrapper {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 15px 60px;
+
+    display: flex;
+    flex-direction: column;
+}
+
+.mainWrapper > main {
+    flex: 1;
+}
+
+
+/* ---------- Header ---------- */
+
+.nameMenu {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 50px;
+}
+
+.name {
+    color: #000;
+    text-decoration: none;
+    font-size: 2rem;
+    transition: color 0.2s ease;
+}
+
+.name:hover {
+    color: #bc0606;
+}
+
+.titleLink {
+    color: #000;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.titleLink:hover {
+    color: #bc0606;
+}
+
+.menuLinks {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.menuLinks > li > a,
+.dropdownToggle {
+    display: inline-block;
+    padding: 6px 0;
+}
+
+/* Dropdown: works by click / tap / keyboard (nav.js),
+   and by hover only on devices that really have hover */
+
+.hasDropdown {
+    position: relative;
+}
+
+.dropdownToggle {
+    font: inherit;
+    color: #000;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.dropdownToggle::after {
+    content: " \25BE";
+    font-size: 0.8em;
+}
+
+.dropdownToggle:hover,
+.hasDropdown.open > .dropdownToggle {
+    color: #bc0606;
+}
+
+.submenu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 20;
+
+    display: none;
+    width: max-content;
+    min-width: 180px;
+    max-width: calc(100vw - 40px);
+    margin: 0;
+    padding: 10px 18px;
+
+    list-style: none;
+    background-color: #fff;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.hasDropdown.open .submenu {
+    display: block;
+}
+
+@media (hover: hover) {
+    .hasDropdown:hover .submenu {
+        display: block;
+    }
+}
+
+.submenuLink {
+    display: block;
+    padding: 6px 0;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+/* Current page in the menu */
+.titleLink[aria-current="page"] {
+    color: #bc0606;
+}
+
+/* "Series" button is highlighted when one of the series pages is open */
+.hasDropdown:has(.submenu [aria-current="page"]) > .dropdownToggle {
+    color: #bc0606;
+}
+
+/* Fallback if JavaScript did not load: open the menu by keyboard focus */
+html:not(.js) .hasDropdown:focus-within .submenu {
+    display: block;
+}
+
+
+/* ---------- Home ---------- */
+
+.hero {
+    display: flex;
+    justify-content: space-between;
+    gap: 10%;
+}
+
+.heroText {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 50%;
+    font-size: 1.3rem;
+}
+
+.titleName {
+    font-size: 3rem;
+    margin: 0 0 10px;
+}
+
+.titleAboutName {
+    font-size: 1.4rem;
+    margin: 0 0 35px;
+}
+
+.introText {
+    font-size: 1.2rem;
+    line-height: 1.7;
+    max-width: 600px;
+}
+
+.heroImage {
+    width: 35%;
+}
+
+.artistPhoto {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.availabilityIntro {
+    max-width: 1200px;
+    margin: 50px auto 20px;
+    padding: 0 60px;
+
+    text-align: center;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+}
+
+.availabilityIntro a {
+    color: #bc0606;
+    text-decoration: none;
+    font-size: 24px;
+    transition: opacity 0.2s ease;
+}
+
+.availabilityIntro a:hover {
+    opacity: 0.65;
+}
+
+.trustLine {
+    max-width: 900px;
+    margin: 0 auto 50px;
+    padding: 0 20px;
+
+    text-align: center;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #555;
+}
+
+.trustLine a {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px solid currentColor;
+}
+
+.series {
+    margin-top: 30px;
+    margin-bottom: 40px;
+}
+
+.seriesTitle {
+    text-align: center;
+    font-size: 2rem;
+    padding-bottom: 20px;
+}
+
+.seriesGrid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 40px 35px;
+    max-width: 1150px;
+    margin: 0 auto;
+}
+
+.seriesCard a {
+    display: block;
+    color: #000;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.seriesCard a:hover {
+    color: #bc0606;
+}
+
+.seriesCard img {
+    display: block;
+    width: 100%;
+    height: auto;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.seriesCard h3 {
+    margin: 12px 0 2px;
+    font-size: 1.15rem;
+}
+
+.seriesMeta {
+    margin: 0;
+    font-size: 0.95rem;
+    color: #555;
+}
+
+/* Asymmetric placement of the 5 home cards (desktop / tablet) */
+
+.seriesCard:nth-child(1) { grid-column: 1 / 6; }
+.seriesCard:nth-child(2) { grid-column: 7 / 12; margin-top: 20px; }
+.seriesCard:nth-child(3) { grid-column: 2 / 7;  margin-top: -10px; }
+.seriesCard:nth-child(4) { grid-column: 8 / 13; margin-top: 15px; }
+.seriesCard:nth-child(5) { grid-column: 3 / 8;  margin-top: -10px; }
+
+
+/* ---------- Text pages and series pages ---------- */
+
+.nameSocart {
+    text-align: center;
+}
+
+.aboutSocart {
+    max-width: 720px;
+    margin: 30px auto 70px;
+    padding: 0 25px;
+
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+.aboutSocart p {
+    margin: 0;
+}
+
+.aboutSocart p + p {
+    margin-top: 1.1em;
+}
+
+.seriesSection {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: 30px;
+    row-gap: 30px;
+    align-items: start;
+}
+
+/* Asymmetric placement of works 1-13 */
+
+.seriesSection .artwork:nth-child(1)  { grid-column: 2 / 7; }
+.seriesSection .artwork:nth-child(2)  { grid-column: 8 / 13; margin-top: 100px; }
+.seriesSection .artwork:nth-child(3)  { grid-column: 4 / 11; margin-top: 30px; }
+.seriesSection .artwork:nth-child(4)  { grid-column: 2 / 7;  margin-top: 0; }
+.seriesSection .artwork:nth-child(5)  { grid-column: 8 / 13; margin-top: 20px; }
+.seriesSection .artwork:nth-child(6)  { grid-column: 6 / 11; margin-top: 20px; }
+.seriesSection .artwork:nth-child(7)  { grid-column: 2 / 7;  margin-top: 20px; }
+.seriesSection .artwork:nth-child(8)  { grid-column: 8 / 13; margin-top: 70px; }
+.seriesSection .artwork:nth-child(9)  { grid-column: 3 / 8;  margin-top: 50px; }
+.seriesSection .artwork:nth-child(10) { grid-column: 2 / 7;  margin-top: 20px; }
+.seriesSection .artwork:nth-child(11) { grid-column: 8 / 13; margin-top: 50px; }
+.seriesSection .artwork:nth-child(12) { grid-column: 2 / 7;  margin-top: -20px; }
+.seriesSection .artwork:nth-child(13) { grid-column: 8 / 13; margin-top: 10px; }
+
+/* Work 14 and beyond: keep alternating left / right, so new works never
+   collapse into a one-column sliver */
+
+.seriesSection .artwork:nth-child(n+14) {
+    grid-column: 8 / 13;
+    margin-top: 20px;
+}
+
+.seriesSection .artwork:nth-child(n+14):nth-child(even) {
+    grid-column: 2 / 7;
+}
+
+.artwork {
+    display: flex;
+    flex-direction: column;
+}
+
+.artwork img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: transform 0.3s ease;
+}
+
+.zoomImage {
+    cursor: zoom-in;
+}
+
+.artworkTitle,
+.artwork h2,
+.artwork h3 {
+    margin: 18px 0 6px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.artwork p {
+    margin: 0;
+    font-size: 16px;
+}
+
+.artwork .price {
+    margin-top: 10px;
+}
+
+.artwork .status {
+    margin-top: 4px;
+    font-weight: 600;
+}
+
+.inquireLink {
+    align-self: flex-start;
+    margin-top: 12px;
+    padding: 6px 0;
+
+    color: #bc0606;
+    text-decoration: none;
+    border-bottom: 1px solid currentColor;
+    transition: opacity 0.2s ease;
+}
+
+.inquireLink:hover {
+    opacity: 0.65;
+}
+
+.artwork[data-status="sold"] .status {
+    color: #777;
+}
+
+.artwork[data-status="sold"] .inquireLink {
+    display: none;
+}
+
+/* Hover zoom only where hover exists (avoids "sticky" hover on phones) */
+
+@media (hover: hover) {
+    .seriesCard img:hover,
+    .artwork img:hover {
+        transform: scale(1.03);
+    }
+}
+
+
+/* ---------- Image zoom overlay ---------- */
+
+.imageZoom {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+
+    background: rgba(0, 0, 0, 0);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+        opacity 0.35s ease,
+        background 0.35s ease,
+        visibility 0.35s ease;
+}
+
+.imageZoom.active {
+    opacity: 1;
+    visibility: visible;
+    background: rgba(0, 0, 0, 0.85);
+}
+
+.imageZoom img {
+    max-width: 90vw;
+    max-height: 90vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    cursor: zoom-out;
+
+    transform: scale(0.92);
+    opacity: 0;
+    transition:
+        transform 0.4s ease,
+        opacity 0.35s ease;
+}
+
+.imageZoom.active img {
+    transform: scale(1);
+    opacity: 1;
+}
+
+.imageZoomClose {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+
+    /* works for both <button> and <span> */
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #fff;
+    font: inherit;
+    font-size: 40px;
+    font-weight: 300;
+    line-height: 1;
+    cursor: pointer;
+
+    opacity: 0;
+    transition:
+        opacity 0.35s ease,
+        transform 0.2s ease;
+}
+
+.imageZoom.active .imageZoomClose {
+    opacity: 1;
+}
+
+.imageZoomClose:hover {
+    transform: scale(1.1);
+}
+
+.imageZoomClose:focus-visible {
+    outline-color: #fff;
+}
+
+
+/* ---------- Publications ---------- */
+
+.publicationBlock {
+    display: flex;
+    align-items: flex-start;
+    gap: 50px;
+    width: 100%;
+    margin-bottom: 90px;
+}
+
+.publicationText {
+    flex: 1;
+    min-width: 0;
+}
+
+.publicationText h2 {
+    margin-top: 0;
+}
+
+.publicationImage {
+    flex: 0 0 260px;
+}
+
+.publicationImage img,
+.publicationImageDouble img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.publicationLink {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 6px 0 2px;
+
+    color: #000;
+    font-size: 14px;
+    text-decoration: none;
+    border-bottom: 1px solid #000;
+}
+
+.publicationLink:hover {
+    color: #bc0606;
+    border-bottom-color: #bc0606;
+}
+
+
+/* ---------- Contact ---------- */
+
+.contactContent {
+    max-width: 650px;
+    margin: 70px auto 0;
+}
+
+.contactContent p {
+    margin: 0 0 30px;
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+.contactContent a {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px solid currentColor;
+}
+
+.contactContent a:hover {
+    opacity: 0.6;
+}
+
+/* Exhibitions list (exhibition.html) */
+.exhibitionList {
+    list-style: none;
+}
+
+.exhibitionList li {
+    margin: 0;
+}
+
+.exhibitionList li + li {
+    margin-top: 1.1em;
+}
+
+/* "Inquiry about: …" line (contact.html, shown only with ?work=) */
+.inquiryNote {
+    font-weight: 600;
+    color: #bc0606;
+}
+
+/* Inquiry form (contact.html) */
+
+.inquiryForm {
+    display: grid;
+    gap: 18px;
+    margin-top: 40px;
+}
+
+.inquiryForm label {
+    display: grid;
+    gap: 6px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.inquiryForm input,
+.inquiryForm textarea {
+    width: 100%;
+    padding: 12px 14px;
+
+    font: inherit;
+    font-size: 16px;            /* 16px stops iOS from zooming into the field */
+    font-weight: 400;
+    color: #000;
+    background: #fff;
+    border: 1px solid #b5b5b5;
+    border-radius: 0;
+}
+
+.inquiryForm textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+.inquiryForm button {
+    justify-self: start;
+    padding: 14px 28px;
+
+    font: inherit;
+    font-weight: 600;
+    color: #fff;
+    background: #000;
+    border: 0;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.inquiryForm button:hover {
+    background: #bc0606;
+}
+
+
+/* ---------- Footer ---------- */
+
+.mainFooterWrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 70px;
+}
+
+.copyName p {
+    margin: 0;
+}
+
+.socialMedia {
+    display: flex;
+    align-items: center;
+}
+
+.socialList {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+
+    list-style: none;
+    margin: 0 -10px 0 0;
+    padding: 0;
+}
+
+.socialList a {
+    display: block;
+    padding: 10px;              /* 24px icon + 20px = 44px touch target */
+}
+
+.socialList img,
+.socialList svg {
+    display: block;
+}
+
+
+/* ==========================================================
+   TABLET
+   ========================================================== */
+
+@media (max-width: 900px) {
+
+    .mainWrapper {
+        padding: 15px 30px;
+    }
+
+    .nameMenu {
+        margin-bottom: 40px;
+    }
+
+    .name {
+        font-size: 1.8rem;
+    }
+
+    .menuLinks {
+        gap: 20px;
+        font-size: 1.05rem;
+    }
+
+    .submenuLink {
+        font-size: 1.05rem;
+    }
+
+    /* Home */
+
+    .hero {
+        gap: 7%;
+    }
+
+    .titleName {
+        font-size: 2.5rem;
+    }
+
+    .heroText {
+        font-size: 1.15rem;
+    }
+
+    .introText {
+        font-size: 1.1rem;
+    }
+
+    .heroImage {
+        width: 40%;
+    }
+
+    .seriesGrid {
+        gap: 30px 25px;
+    }
+
+    /* Series pages */
+
+    .seriesSection {
+        column-gap: 20px;
+    }
+
+    .aboutSocart {
+        padding: 0 10px;
+        font-size: 17px;
+    }
+
+    /* Publications */
+
+    .publicationBlock {
+        gap: 30px;
+    }
+
+    .publicationImage {
+        flex: 0 0 220px;
+    }
+
+    /* Contact */
+
+    .contactContent {
+        max-width: 600px;
+    }
+
+    /* Footer */
+
+    .socialList {
+        gap: 10px;
+    }
+}
+
+
+/* ==========================================================
+   MOBILE
+   ========================================================== */
+
+@media (max-width: 600px) {
+
+    .mainWrapper {
+        padding: 15px 20px;
+    }
+
+    /* Header */
+
+    .nameMenu {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 25px;
+        margin-bottom: 35px;
+    }
+
+    .name {
+        font-size: 1.7rem;
+    }
+
+    .menuLinks {
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 4px 20px;
+        font-size: 1rem;
+    }
+
+    .submenuLink {
+        font-size: 1rem;
+    }
+
+    .submenu {
+        min-width: 160px;
+        padding: 8px 14px;
+    }
+
+    /* Home */
+
+    .hero {
+        flex-direction: column;
+        gap: 35px;
+    }
+
+    .heroText {
+        width: 100%;
+        font-size: 1.1rem;
+    }
+
+    .titleName {
+        font-size: 2.2rem;
+    }
+
+    .titleAboutName {
+        font-size: 1.25rem;
+        margin-bottom: 25px;
+    }
+
+    .introText {
+        font-size: 1.05rem;
+        line-height: 1.65;
+    }
+
+    .heroImage {
+        width: 100%;
+        max-width: 500px;
+        margin: 0 auto;
+    }
+
+    .availabilityIntro {
+        margin: 30px 0 15px;
+        padding: 0;
+    }
+
+    .availabilityIntro a {
+        font-size: 1.15rem;
+    }
+
+    .trustLine {
+        margin-bottom: 35px;
+        padding: 0;
+        text-align: left;
+    }
+
+    .series {
+        margin-top: 45px;
+        margin-bottom: 30px;
+    }
+
+    .seriesTitle {
+        font-size: 1.7rem;
+    }
+
+    /* One column on phones. ":nth-child(n)" has the same specificity as the
+       desktop ":nth-child(1..13)" rules and comes later, so it overrides all
+       of them (including work 14+) at once. */
+
+    .seriesGrid {
+        grid-template-columns: 1fr;
+        gap: 45px;
+        width: 100%;
+    }
+
+    .seriesCard:nth-child(n) {
+        grid-column: 1;
+        margin-top: 0;
+    }
+
+    /* Series pages */
+
+    .nameSocart {
+        font-size: 1.8rem;
+    }
+
+    .aboutSocart {
+        margin: 25px auto 50px;
+        padding: 0;
+        font-size: 16px;
+        line-height: 1.65;
+    }
+
+    .seriesSection {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+
+    .seriesSection .artwork:nth-child(n) {
+        grid-column: 1;
+        margin-top: 0;
+    }
+
+    .artworkTitle,
+    .artwork h2,
+    .artwork h3 {
+        margin-top: 14px;
+        font-size: 17px;
+    }
+
+    .artwork p {
+        font-size: 15px;
+    }
+
+    /* Zoom overlay */
+
+    .imageZoom {
+        padding: 20px;
+    }
+
+    .imageZoom img {
+        max-width: 94vw;
+        max-height: 85vh;
+    }
+
+    .imageZoomClose {
+        top: 15px;
+        right: 20px;
+        font-size: 36px;
+    }
+
+    /* Publications */
+
+    .publicationBlock {
+        flex-direction: column;
+        gap: 25px;
+        margin-bottom: 65px;
+    }
+
+    .publicationText {
+        width: 100%;
+    }
+
+    .publicationImage {
+        flex: none;
+        width: 100%;
+        max-width: 260px;
+    }
+
+    /* Contact */
+
+    .contactContent {
+        width: 100%;
+        margin-top: 45px;
+    }
+
+    .contactContent p {
+        margin-bottom: 25px;
+        font-size: 16px;
+        line-height: 1.65;
+    }
+
+    /* Footer */
+
+    .mainFooterWrapper {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+        margin-top: 60px;
+    }
+
+    .socialList {
+        flex-wrap: wrap;
+        gap: 5px;
+        margin: 0 0 0 -10px;
+    }
+}
+
+
+/* ---------- Respect "reduce motion" system setting ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+
+
+/*
 * {
     box-sizing: border-box;
 }
@@ -29,7 +1052,7 @@ body {
 }
 /* HEADER */
 
-.nameMenu {
+/*.nameMenu {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -54,7 +1077,7 @@ transition: color 0.2s ease;
 
 /* Main navigation */
 
-.menuLinks {
+/*.menuLinks {
     display: flex;
     align-items: center;
     gap: 30px;
@@ -109,7 +1132,7 @@ transition: color 0.2s ease;
 /* MAIN */
 
 
-.hero {
+/*.hero {
     display: flex;
     justify-content: space-between;
     gap: 10%;
@@ -173,7 +1196,7 @@ transition: color 0.2s ease;
 
 /* SERIES */
 
-.series {
+/*.series {
     margin-top: 30px;
     margin-bottom: 40px;
 }
@@ -196,7 +1219,7 @@ transition: color 0.2s ease;
     width: 100%;
     height: auto;
     display: block;
-    cursor: zoom-in;
+    
 }
 
 .zoomImage {
@@ -206,7 +1229,7 @@ transition: color 0.2s ease;
 
 /* IMAGE ZOOM */
 
-.imageZoom {
+/*.imageZoom {
     position: fixed;
     z-index: 9999;
     top: 0;
@@ -261,7 +1284,7 @@ transition: color 0.2s ease;
 
 /* CLOSE BUTTON */
 
-.imageZoomClose {
+/*.imageZoomClose {
     position: absolute;
     top: 20px;
     right: 30px;
@@ -288,30 +1311,30 @@ transition: color 0.2s ease;
     transform: scale(1.1);
 }
 
-/* 1 */
+
 .seriesCard:nth-child(1) {
     grid-column: 1 / 6;
 }
 
-/* 2 */
+
 .seriesCard:nth-child(2) {
     grid-column: 7 / 12;
     margin-top: 20px;
 }
 
-/* 3 */
+
 .seriesCard:nth-child(3) {
     grid-column: 2 / 7;
     margin-top: -10px;
 }
 
-/* 4 */
+
 .seriesCard:nth-child(4) {
     grid-column: 8 / 13;
     margin-top: 15px;
 }
 
-/* 5 */
+
 .seriesCard:nth-child(5) {
     grid-column: 3 / 8;
     margin-top: -10px;
@@ -338,7 +1361,7 @@ transition: color 0.2s ease;
 
 /* SOCART */
 
-.nameSocart {
+/*.nameSocart {
     text-align: center;
 }
 
@@ -363,78 +1386,78 @@ transition: color 0.2s ease;
     align-items: start;
 }
 
-/* 1 */
+
 .seriesSection .artwork:nth-child(1) {
     grid-column: 2 / 7;
 }
 
-/* 2 */
+
 .seriesSection .artwork:nth-child(2) {
     grid-column: 8 / 13;
     margin-top: 100px;
 }
 
-/* 3 */
+
 .seriesSection .artwork:nth-child(3) {
     grid-column: 4 / 11;
     margin-top: 30px;
 }
 
-/* 4 */
+
 .seriesSection .artwork:nth-child(4) {
     grid-column: 2 / 7;
     margin-top: 0;
 }
 
-/* 5 */
+
 .seriesSection .artwork:nth-child(5) {
     grid-column: 8 / 13;
     margin-top: 20px;
 }
 
-/* 6 */
+
 .seriesSection .artwork:nth-child(6) {
     grid-column: 6 / 11;
     margin-top: 20px;
 }
 
-/* 7 */
+
 .seriesSection .artwork:nth-child(7) {
     grid-column: 2 / 7;
     margin-top: 20px;
 }
 
-/* 8 */
+
 .seriesSection .artwork:nth-child(8) {
     grid-column: 8 / 13;
     margin-top: 70px;
 }
 
-/* 9 */
+
 .seriesSection .artwork:nth-child(9) {
     grid-column: 3 / 8;
     margin-top: 50px;
 }
 
-/* 10 */
+
 .seriesSection .artwork:nth-child(10) {
     grid-column: 2 / 7;
     margin-top: 20px;
 }
 
-/* 11 */
+
 .seriesSection .artwork:nth-child(11) {
     grid-column: 8 / 13;
     margin-top: 50px;
 }
 
-/* 12 */
+
 .seriesSection .artwork:nth-child(12) {
     grid-column: 2 / 7;
     margin-top: -20px;
 }
 
-/* 13 */
+
 .seriesSection .artwork:nth-child(13) {
     grid-column: 8 / 13;
     margin-top: 10px;
@@ -482,7 +1505,7 @@ transition: color 0.2s ease;
 
 /* PUBLICATIONS */
 
-.publicationItem {
+/*/*.publicationItem {
     display: grid;
     grid-template-columns: 280px 1fr;
     gap: 50px;
@@ -549,12 +1572,8 @@ transition: color 0.2s ease;
 
 /* CONTACT PAGE */
 
-.contactContent {
-    max-width: 650px;
-    margin: 70px auto 0;
-}
 
-.contactContent p {
+/*.contactContent p {
     font-size: 18px;
     line-height: 1.7;
     margin: 0 0 30px;
@@ -583,7 +1602,7 @@ transition: color 0.2s ease;
 
 /* FOOTER */
 
-.mainFooterWrapper {
+/*.mainFooterWrapper {
     display: flex;
     justify-content: space-between;
     margin-top: 70px;
@@ -607,7 +1626,7 @@ transition: color 0.2s ease;
 /* =========================
    TABLET
    ========================= */
-
+/*
 @media (max-width: 900px) {
 
     .mainWrapper {
@@ -616,7 +1635,7 @@ transition: color 0.2s ease;
 
     /* HEADER */
 
-    .nameMenu {
+    /*.nameMenu {
         margin-bottom: 40px;
     }
 
@@ -635,7 +1654,7 @@ transition: color 0.2s ease;
 
     /* HOME */
 
-    .hero {
+    /*.hero {
         gap: 7%;
     }
 
@@ -661,7 +1680,7 @@ transition: color 0.2s ease;
 
     /* SERIES PAGES */
 
-    .seriesSection {
+    /*.seriesSection {
         column-gap: 20px;
     }
 
@@ -672,7 +1691,7 @@ transition: color 0.2s ease;
 
     /* PUBLICATIONS */
 
-    .publicationBlock {
+    /*.publicationBlock {
         gap: 30px;
     }
 
@@ -686,13 +1705,13 @@ transition: color 0.2s ease;
 
     /* CONTACT */
 
-    .contactContent {
+    /*.contactContent {
         max-width: 600px;
     }
 
     /* FOOTER */
 
-    .socialList {
+    /*.socialList {
         gap: 30px;
     }
 }
@@ -702,7 +1721,7 @@ transition: color 0.2s ease;
    MOBILE
    ========================= */
 
-@media (max-width: 600px) {
+/*@media (max-width: 600px) {
 
     .mainWrapper {
         padding: 15px 20px;
@@ -711,7 +1730,7 @@ transition: color 0.2s ease;
 
     /* HEADER */
 
-    .nameMenu {
+    /*.nameMenu {
         flex-direction: column;
         align-items: flex-start;
         margin-bottom: 35px;
@@ -738,7 +1757,7 @@ transition: color 0.2s ease;
      * The menu remains available, but is no longer
      * dependent on mouse hover.
      */
-    .submenu {
+    /*.submenu {
         min-width: 160px;
         padding: 8px 14px;
     }
@@ -746,7 +1765,7 @@ transition: color 0.2s ease;
 
     /* HOME */
 
-    .hero {
+    /*.hero {
         flex-direction: column;
         gap: 35px;
     }
@@ -779,7 +1798,7 @@ transition: color 0.2s ease;
 
     /* SERIES */
 
-    .series {
+    /*.series {
         margin-top: 45px;
         margin-bottom: 30px;
     }
@@ -793,7 +1812,7 @@ transition: color 0.2s ease;
      * asymmetric layout.
      * On a phone it becomes one column.
      */
-    .seriesGrid {
+    /*.seriesGrid {
         display: grid;
         grid-template-columns: 1fr;
         gap: 45px;
@@ -812,7 +1831,7 @@ transition: color 0.2s ease;
 
     /* SERIES PAGES */
 
-    .nameSocart {
+    /*.nameSocart {
         font-size: 1.8rem;
     }
 
@@ -829,7 +1848,7 @@ transition: color 0.2s ease;
      * asymmetric desktop composition.
      * On mobile everything becomes one column.
      */
-    .seriesSection {
+    /*.seriesSection {
         display: grid;
         grid-template-columns: 1fr;
         gap: 45px;
@@ -864,7 +1883,7 @@ transition: color 0.2s ease;
 
     /* IMAGE ZOOM */
 
-    .imageZoom {
+    /*.imageZoom {
         padding: 20px;
     }
 
@@ -882,7 +1901,7 @@ transition: color 0.2s ease;
 
     /* PUBLICATIONS */
 
-    .publicationBlock {
+    /*.publicationBlock {
         display: flex;
         flex-direction: column;
         gap: 25px;
@@ -907,7 +1926,7 @@ transition: color 0.2s ease;
 
     /* CONTACT */
 
-    .contactContent {
+    /*.contactContent {
         width: 100%;
         margin-top: 45px;
     }
@@ -925,7 +1944,7 @@ transition: color 0.2s ease;
 
     /* FOOTER */
 
-    .mainFooterWrapper {
+    /*.mainFooterWrapper {
         flex-direction: column;
         gap: 25px;
         margin-top: 60px;
@@ -936,3 +1955,4 @@ transition: color 0.2s ease;
         flex-wrap: wrap;
     }
 }
+*/
