@@ -712,6 +712,21 @@ html:not(.js) .hasDropdown:focus-within .submenu {
     display: block;
 }
 
+.copyName a {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px solid currentColor;
+}
+
+.copyName a:hover {
+    opacity: 0.6;
+}
+
+.aboutSocart h2 {
+    margin: 1.8em 0 0.5em;
+    font-size: 1.1rem;
+}
+
 
 /* ==========================================================
    TABLET
