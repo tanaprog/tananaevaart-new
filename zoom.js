@@ -12,7 +12,7 @@
         zoomedImage.alt = img.alt;
         overlay.classList.add('active');
         document.body.style.overflow = 'hidden';   // no page scroll behind the overlay
-        closeButton.focus();
+        setTimeout(function () { closeButton.focus(); }, 50);
     }
 
     function closeZoom() {

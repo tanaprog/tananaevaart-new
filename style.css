@@ -259,6 +259,10 @@ html:not(.js) .hasDropdown:focus-within .submenu {
     border-bottom: 1px solid currentColor;
 }
 
+.trustLine a:hover {
+    opacity: 0.6;
+}
+
 .series {
     margin-top: 30px;
     margin-bottom: 40px;
@@ -925,9 +929,9 @@ html:not(.js) .hasDropdown:focus-within .submenu {
         gap: 45px;
     }
 
-    .seriesSection .artwork:nth-child(n) {
-        grid-column: 1;
-        margin-top: 0;
+    .seriesSection .artwork:nth-child(n):nth-child(n+1) {
+    grid-column: 1;
+    margin-top: 0;
     }
 
     .artworkTitle,
