@@ -603,6 +603,20 @@ html:not(.js) .hasDropdown:focus-within .submenu {
     opacity: 0.6;
 }
 
+
+/* HOW TO BUY */
+.buySteps,
+.buyList {
+    margin: 0.8em 0 1.2em;
+    padding-left: 1.4em;
+}
+
+.buySteps li + li,
+.buyList li + li {
+    margin-top: 0.5em;
+}
+
+
 /* Exhibitions list (exhibition.html) */
 .exhibitionList {
     list-style: none;
